@@ -1,0 +1,98 @@
+{
+    "meta": {
+        "type": "db",
+        "canSave": true,
+        "canEdit": true,
+        "canAdmin": true,
+        "canStar": true,
+        "canDelete": true,
+        "slug": "node-exporter-dashboard",
+        "url": "/d/d43864d1-2512-4c28-8c99-19a4a0783078/node-exporter-dashboard",
+        "expires": "0001-01-01T00:00:00Z",
+        "created": "2026-02-09T11:17:16Z",
+        "updated": "2026-02-09T11:20:06Z",
+        "updatedBy": "api",
+        "createdBy": "api",
+        "version": 2,
+        "hasAcl": false,
+        "isFolder": false,
+        "apiVersion": "v0alpha1",
+        "folderId": 0,
+        "folderUid": "",
+        "folderTitle": "General",
+        "folderUrl": "",
+        "provisioned": false,
+        "provisionedExternalId": "",
+        "annotationsPermissions": {
+            "dashboard": {
+                "canAdd": true,
+                "canEdit": true,
+                "canDelete": true
+            },
+            "organization": {
+                "canAdd": true,
+                "canEdit": true,
+                "canDelete": true
+            }
+        }
+    },
+    "dashboard": {
+        "id": 1,
+        "panels": [
+            {
+                "datasource": {
+                    "type": "prometheus",
+                    "uid": "ffcpslyg99lvkd"
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "max": 100,
+                        "min": 0,
+                        "unit": "percent"
+                    },
+                    "overrides": []
+                },
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 0
+                },
+                "id": 1,
+                "targets": [
+                    {
+                        "expr": "100 - (avg by(instance) (irate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)",
+                        "legendFormat": "CPU %",
+                        "refId": "A"
+                    }
+                ],
+                "title": "CPU Utilization (%)",
+                "type": "timeseries"
+            },
+            {
+                "datasource": {
+                    "type": "prometheus",
+                    "uid": "ffcpslyg99lvkd"
+                },
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 0
+                },
+                "id": 2,
+                "targets": [
+                    {
+                        "expr": "node_load1",
+                        "legendFormat": "LA 1m",
+                        "refId": "A"
+                    },
+                    {
+                        "expr": "node_load5",
+                        "legendFormat": "LA 5m",
+                        "refId": "B"
+                    },
+                    {
+                        "expr": "node_load15",
+                        "legendFormat": "LA 15m",
+                        "refId": "C"
